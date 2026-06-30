@@ -5,6 +5,8 @@ set(DENSE_FILES
     diffusion_opencl_kernels.h
     estimator.h
     fuser.h
+    metal_kernels.h
+    metal_patchmatch.h
     metal_utils.h
     svo.h
     svo_fuser.h
@@ -29,6 +31,7 @@ endif()
 
 if(OPENSFM_HAVE_METAL)
     list(APPEND DENSE_FILES
+        src/metal_patchmatch.mm
         src/metal_utils.mm
     )
 endif()

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <foundation/python_types.h>
+#include <dense/metal_patchmatch.h>
 #include <dense/metal_utils.h>
 
 #include <string>
@@ -99,6 +100,10 @@ class DepthmapClusterEstimatorWrapper {
   }
 
   static bool MetalRuntimeAvailable() { return metal::IsAvailable(); }
+
+  static bool MetalPatchMatchKernelsAvailable() {
+    return metal::PatchMatchKernelsAvailable();
+  }
 
   static int MetalNumDevices() { return metal::NumDevices(); }
 
@@ -237,6 +242,9 @@ class DepthmapClusterEstimatorWrapper {
   static bool BackendIsAvailable(const std::string&) { return false; }
   static py::list AvailableBackends() { return py::list(); }
   static bool MetalRuntimeAvailable() { return metal::IsAvailable(); }
+  static bool MetalPatchMatchKernelsAvailable() {
+    return metal::PatchMatchKernelsAvailable();
+  }
   static int MetalNumDevices() { return metal::NumDevices(); }
   static std::string MetalDeviceName(int idx) {
     return metal::DeviceName(idx);

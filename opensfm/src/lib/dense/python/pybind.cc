@@ -112,6 +112,10 @@ PYBIND11_MODULE(pydense, m) {
       .def_static(
           "metal_runtime_available",
           &dense::DepthmapClusterEstimatorWrapper::MetalRuntimeAvailable)
+      .def_static(
+          "metal_patchmatch_kernels_available",
+          &dense::DepthmapClusterEstimatorWrapper::
+              MetalPatchMatchKernelsAvailable)
       .def_static("metal_num_devices",
                   &dense::DepthmapClusterEstimatorWrapper::MetalNumDevices)
       .def_static("metal_device_name",

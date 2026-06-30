@@ -54,7 +54,10 @@ def discover_gpu_devices(config: Dict[str, Any]) -> List[int]:
                 )
         raise RuntimeError(
             "depthmap_gpu_backend=metal was requested, but the PatchMatch "
-            "Metal kernels are not implemented yet. Use 'auto' or 'opencl'."
+            "Metal backend is incomplete. Initialisation and upsample compute "
+            "kernels are available, but photometric cost, prior reinit, "
+            "checkerboard propagation, and filtering are not ported yet. "
+            "Use 'auto' or 'opencl'."
         )
 
     num_devices = 0
