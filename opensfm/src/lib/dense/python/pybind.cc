@@ -104,6 +104,21 @@ PYBIND11_MODULE(pydense, m) {
       .def("clear", &dense::DepthmapClusterEstimatorWrapper::Clear)
       .def_static("is_available",
                   &dense::DepthmapClusterEstimatorWrapper::IsAvailable)
+      .def_static(
+          "backend_is_available",
+          &dense::DepthmapClusterEstimatorWrapper::BackendIsAvailable)
+      .def_static("available_backends",
+                  &dense::DepthmapClusterEstimatorWrapper::AvailableBackends)
+      .def_static(
+          "metal_runtime_available",
+          &dense::DepthmapClusterEstimatorWrapper::MetalRuntimeAvailable)
+      .def_static("metal_num_devices",
+                  &dense::DepthmapClusterEstimatorWrapper::MetalNumDevices)
+      .def_static("metal_device_name",
+                  &dense::DepthmapClusterEstimatorWrapper::MetalDeviceName)
+      .def_static(
+          "metal_device_memory_bytes",
+          &dense::DepthmapClusterEstimatorWrapper::MetalDeviceMemoryBytes)
       .def_static("gpu_memory_bytes",
                   &dense::DepthmapClusterEstimatorWrapper::GpuMemoryBytes)
       .def_static("num_devices",

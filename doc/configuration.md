@@ -278,12 +278,13 @@ For very large scenes, the global bundle switches to a stochastic solver that op
 | `undistorted_image_format`   | str  | `"jpg"`  | Output image format                 |
 | `undistorted_image_max_size` | int  | `100000` | Max dimension of undistorted images |
 
-## Depth Estimation (PatchMatch OpenCL)
+## Depth Estimation (PatchMatch GPU)
 
 OpenSfM computes dense depthmaps with a GPU PatchMatch estimator (run by `compute_depthmaps`). These parameters control the per-view estimation and the consistency/visibility cleaning stage.
 
 | Parameter                          | Type  | Default  | Description                                                       |
 | ---------------------------------- | ----- | -------- | ---------------------------------------------------------------- |
+| `depthmap_gpu_backend`             | str   | `"auto"` | PatchMatch backend. Runnable values: `auto`, `opencl`; `metal` is reserved until native Metal kernels are implemented |
 | `opencl_ignore_intel_gpu_device`   | bool  | `true`   | Skip Intel GPUs for OpenCL (slow/buggy); set `false` to use them |
 | `depthmap_num_neighbors`           | int   | `10`     | Candidate neighboring views per image                            |
 | `depthmap_num_matching_views`      | int   | `8`      | Views actually used to estimate each depthmap                    |

@@ -177,6 +177,23 @@ else()
     set(OPENSFM_HAVE_OPENCL OFF CACHE BOOL "OpenCL support available" FORCE)
 endif()
 
+####### Metal (optional, macOS runtime discovery for PatchMatch backend work) #######
+if(APPLE)
+    enable_language(OBJCXX)
+    find_library(METAL_FRAMEWORK Metal)
+    find_library(FOUNDATION_FRAMEWORK Foundation)
+    if(METAL_FRAMEWORK AND FOUNDATION_FRAMEWORK)
+        message(STATUS "Metal found: ${METAL_FRAMEWORK}")
+        set(OPENSFM_HAVE_METAL ON CACHE BOOL "Metal support available" FORCE)
+        add_definitions(-DOPENSFM_HAVE_METAL)
+    else()
+        message(STATUS "Metal not found")
+        set(OPENSFM_HAVE_METAL OFF CACHE BOOL "Metal support available" FORCE)
+    endif()
+else()
+    set(OPENSFM_HAVE_METAL OFF CACHE BOOL "Metal support available" FORCE)
+endif()
+
 ####### OpenSfM libraries #######
 add_subdirectory(foundation)
 add_subdirectory(bundle)

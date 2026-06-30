@@ -5,6 +5,7 @@ set(DENSE_FILES
     diffusion_opencl_kernels.h
     estimator.h
     fuser.h
+    metal_utils.h
     svo.h
     svo_fuser.h
     svo_opencl.h
@@ -26,12 +27,23 @@ if(OPENSFM_HAVE_OPENCL)
     )
 endif()
 
+if(OPENSFM_HAVE_METAL)
+    list(APPEND DENSE_FILES
+        src/metal_utils.mm
+    )
+endif()
+
 add_library(dense ${DENSE_FILES})
 target_link_libraries(dense PUBLIC foundation absl::flat_hash_map PRIVATE vl)
 target_include_directories(dense PRIVATE ${opensfm_SOURCE_DIR})
 
 if(OPENSFM_HAVE_OPENCL)
     target_link_libraries(dense PRIVATE OpenCL::OpenCL OpenCL::HeadersCpp)
+endif()
+if(OPENSFM_HAVE_METAL)
+    target_link_libraries(dense PRIVATE
+        ${METAL_FRAMEWORK}
+        ${FOUNDATION_FRAMEWORK})
 endif()
 
 if (OPENSFM_BUILD_TESTS)
@@ -53,6 +65,11 @@ target_include_directories(pydense PRIVATE ${GLOG_INCLUDE_DIR})
 target_link_libraries(pydense PRIVATE dense foundation)
 if(OPENSFM_HAVE_OPENCL)
     target_link_libraries(pydense PRIVATE OpenCL::OpenCL OpenCL::HeadersCpp)
+endif()
+if(OPENSFM_HAVE_METAL)
+    target_link_libraries(pydense PRIVATE
+        ${METAL_FRAMEWORK}
+        ${FOUNDATION_FRAMEWORK})
 endif()
 set_target_properties(pydense PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${opensfm_SOURCE_DIR}/.."

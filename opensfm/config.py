@@ -397,8 +397,11 @@ class OpenSfMConfig:
     undistorted_image_max_size: int = 100000
 
     ##################################
-    # Params for depth estimation (PatchMatch OpenCL)
+    # Params for depth estimation (PatchMatch GPU)
     ##################################
+    # GPU backend for PatchMatch depthmaps. Supported runnable values are "auto" and "opencl".
+    # "metal" is reserved for the native macOS backend and fails until the Metal kernels are implemented.
+    depthmap_gpu_backend: str = "auto"
     # In OpenCL, ignore Intel GPU devices (they are too slow and buggy).  Set to False to use them anyway.
     opencl_ignore_intel_gpu_device: bool = True
     # Number of neighboring views considered as candidates

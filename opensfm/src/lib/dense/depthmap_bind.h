@@ -1,6 +1,9 @@
 #pragma once
 
 #include <foundation/python_types.h>
+#include <dense/metal_utils.h>
+
+#include <string>
 
 // Conditional compilation: if OpenCL is not available, provide a stub
 // that raises a clear error at runtime.
@@ -80,6 +83,31 @@ class DepthmapClusterEstimatorWrapper {
 
   static bool IsAvailable() {
     return opencl::CLContext::Instance().IsAvailable();
+  }
+
+  static bool BackendIsAvailable(const std::string& backend) {
+    return (backend == "auto" || backend == "opencl") ? IsAvailable()
+                                                       : false;
+  }
+
+  static py::list AvailableBackends() {
+    py::list backends;
+    if (IsAvailable()) {
+      backends.append("opencl");
+    }
+    return backends;
+  }
+
+  static bool MetalRuntimeAvailable() { return metal::IsAvailable(); }
+
+  static int MetalNumDevices() { return metal::NumDevices(); }
+
+  static std::string MetalDeviceName(int idx) {
+    return metal::DeviceName(idx);
+  }
+
+  static size_t MetalDeviceMemoryBytes(int idx) {
+    return metal::DeviceMemoryBytes(idx);
   }
 
   static size_t GpuMemoryBytes() {
@@ -206,6 +234,16 @@ class DepthmapClusterEstimatorWrapper {
   }
   void Clear() {}
   static bool IsAvailable() { return false; }
+  static bool BackendIsAvailable(const std::string&) { return false; }
+  static py::list AvailableBackends() { return py::list(); }
+  static bool MetalRuntimeAvailable() { return metal::IsAvailable(); }
+  static int MetalNumDevices() { return metal::NumDevices(); }
+  static std::string MetalDeviceName(int idx) {
+    return metal::DeviceName(idx);
+  }
+  static size_t MetalDeviceMemoryBytes(int idx) {
+    return metal::DeviceMemoryBytes(idx);
+  }
   static size_t GpuMemoryBytes() { return 0; }
   static int NumDevices() { return 0; }
   static std::string DeviceName(int) { return ""; }

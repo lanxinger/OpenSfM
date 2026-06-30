@@ -35,11 +35,39 @@ def discover_gpu_devices(config: Dict[str, Any]) -> List[int]:
     Intel devices are skipped when ``opencl_ignore_intel_gpu_device`` is set.
     Returns an empty list when no OpenCL GPU is available.
     """
+    backend = config.get("depthmap_gpu_backend", "auto")
+    if backend not in {"auto", "opencl", "metal"}:
+        raise ValueError(
+            "depthmap_gpu_backend must be one of: auto, opencl, metal"
+        )
+
+    if backend == "metal":
+        cluster_type = pydense.DepthmapClusterEstimator
+        if pydense.DepthmapClusterEstimator.metal_runtime_available():
+            metal_devices = cluster_type.metal_num_devices()
+            for di in range(metal_devices):
+                dname = cluster_type.metal_device_name(di)
+                dmem = cluster_type.metal_device_memory_bytes(di)
+                logger.info(
+                    f"  Metal device {di}: {dname} "
+                    f"({dmem / (1024**3):.1f} GiB)"
+                )
+        raise RuntimeError(
+            "depthmap_gpu_backend=metal was requested, but the PatchMatch "
+            "Metal kernels are not implemented yet. Use 'auto' or 'opencl'."
+        )
+
     num_devices = 0
     if pydense.DepthmapClusterEstimator.is_available():
         num_devices = pydense.DepthmapClusterEstimator.num_devices()
     if num_devices == 0:
-        logger.warning("No OpenCL devices found — cannot compute depthmaps")
+        if pydense.DepthmapClusterEstimator.metal_runtime_available():
+            logger.warning(
+                "Metal is available, but PatchMatch Metal kernels are not "
+                "implemented yet; no OpenCL devices found."
+            )
+        else:
+            logger.warning("No OpenCL devices found — cannot compute depthmaps")
         return []
 
     ignore_intel_device = config["opencl_ignore_intel_gpu_device"]
